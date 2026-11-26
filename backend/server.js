@@ -22,6 +22,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 // Stripe signe le corps brut : cette route doit être déclarée avant bodyParser.
 app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), paymentRoutes.webhook);
+app.post('/webhook', express.raw({ type: 'application/json' }), paymentRoutes.webhook);
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(requestLogger);  // Logger les requêtes

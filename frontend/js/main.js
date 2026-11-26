@@ -26,6 +26,7 @@ const routes = {
   '/admin-dashboard': adminDashboardPage,
   '/admin-portfolio': adminPortfolioPage,
   '/mentions-legales': mentionsLegalesPage,
+  '/mentionslegales': mentionsLegalesPage,
   '/politique-confidentialite': politiqueConfidentialitePage,
   '/cgv': cgvPage,
   '/calendrier': calendarPage,
@@ -83,7 +84,8 @@ function homePage() {
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="hero-content">
-        <h1>Bienvenue chez UntilTheRock</h1>
+        <h1>Bienvenue chez</h1>
+        <h1> Until The Rock </h1>
         <p>Votre studio d'enregistrement professionnel. Enregistrement et location de matériel — tout pour votre projet musical.</p>
         <div class="cta-buttons">
           <button class="btn btn-primary" onclick="navigateTo('/reservation-studio')">Réserver un Studio</button>
@@ -524,46 +526,378 @@ async function handleContactForm(e) {
 // ============================================================
 function mentionsLegalesPage() {
   return `
-    <section class="section" style="padding-top: 120px;">
-      <h2 class="section-title">Mentions Légales</h2>
-      <div class="form-container" style="max-width: 800px;">
-        <h3 style="color: var(--primary); margin-bottom: 1rem;">Éditeur du site</h3>
-        <p style="color: var(--gray); line-height: 1.8;">UntilTheRock Studio<br>SIRET: [À REMPLIR]<br>Adresse: [À REMPLIR]<br>Téléphone: [À REMPLIR]<br>Email: contact@untiltherock.com</p>
-        <h3 style="color: var(--primary); margin: 2rem 0 1rem;">Hébergement</h3>
-        <p style="color: var(--gray); line-height: 1.8;">Ce site est hébergé par [NOM HÉBERGEUR]<br>Adresse: [ADRESSE HÉBERGEUR]</p>
-        <h3 style="color: var(--primary); margin: 2rem 0 1rem;">Propriété intellectuelle</h3>
-        <p style="color: var(--gray); line-height: 1.8;">L'ensemble de ce site relève de la législation française et internationale sur le droit d'auteur et la propriété intellectuelle. Tous les droits de reproduction sont réservés.</p>
+    <section class="section legal-page">
+      <div class="legal-header">
+        <span class="eyebrow">INFORMATIONS LÉGALES</span>
+        <h2 class="section-title">Mentions légales</h2>
+        <p class="legal-updated">Dernière mise à jour : 18 novembre 2026</p>
       </div>
+
+      <article class="legal-card">
+        <section class="legal-section">
+          <span class="legal-number">01</span>
+          <div>
+            <h3>Éditeur du site</h3>
+            <p>Le présent site internet est édité par :</p>
+            <p class="legal-highlight">UNTIL THE ROCK</p>
+            <p>Association régie par la loi du 1er juillet 1901.</p>
+            <ul class="legal-list">
+              <li><strong>Dénomination :</strong> UNTIL THE ROCK</li>
+              <li><strong>Forme juridique :</strong> Association loi 1901</li>
+              <li><strong>Siège social :</strong> 48 rue de l'église, 62380 Esquerdes</li>
+              <li><strong>Numéro RNA :</strong> W625002260</li>
+              <li><strong>Numéro SIRET :</strong> 101104081</li>
+              <li><strong>Adresse e-mail :</strong> <a href="mailto:untiltherock@gmail.com">untiltherock@gmail.com</a></li>
+              <li><strong>Téléphone :</strong> <a href="tel:+33620295495">+33 6 20 29 54 95</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">02</span>
+          <div>
+            <h3>Directeur de la publication</h3>
+            <p>Le directeur de la publication est <strong>Christophe DOURNEL</strong>, le représentant légal de l'association UNTIL THE ROCK, en sa qualité de président.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">03</span>
+          <div>
+            <h3>Hébergement du site</h3>
+            <p>Le site est hébergé par :</p>
+            <ul class="legal-list">
+              <li><strong>Nom de l'hébergeur :</strong> OVHcloud</li>
+              <li><strong>Raison sociale :</strong> OVH SAS</li>
+              <li><strong>Adresse :</strong> 2 rue Kellermann, 59100 Roubaix, France</li>
+              <li><strong>Site internet :</strong> <a href="https://www.ovhcloud.com/fr/" target="_blank" rel="noopener noreferrer">ovhcloud.com/fr</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">04</span>
+          <div>
+            <h3>Présentation de l'association</h3>
+            <p>UNTIL THE ROCK est une association culturelle et musicale ayant pour objet de promouvoir, soutenir et développer la pratique musicale et les expressions artistiques.</p>
+            <p>L'association propose notamment :</p>
+            <ul class="legal-list">
+              <li>La mise à disposition d'espaces de répétition et de création musicale.</li>
+              <li>L'accompagnement artistique et technique des musiciens.</li>
+              <li>Des cours, ateliers et actions de sensibilisation à la musique.</li>
+              <li>Des prestations techniques liées au spectacle vivant.</li>
+              <li>L'organisation et la participation à des concerts, festivals et événements culturels.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">05</span>
+          <div>
+            <h3>Propriété intellectuelle</h3>
+            <p>L'ensemble des éléments présents sur ce site (textes, photographies, visuels, logos, graphismes, vidéos et autres contenus) est protégé par les dispositions du Code de la propriété intellectuelle.</p>
+            <p>Toute reproduction, représentation, modification ou utilisation, totale ou partielle, des contenus du site sans autorisation préalable de leurs auteurs ou ayants droit est interdite, sauf exceptions prévues par la loi.</p>
+            <p>Les photographies et contenus représentant des artistes ou des événements restent soumis aux droits de leurs auteurs et, le cas échéant, aux autorisations des personnes concernées.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">06</span>
+          <div>
+            <h3>Responsabilité</h3>
+            <p>L'association UNTIL THE ROCK s'efforce de fournir sur son site des informations aussi précises et actualisées que possible.</p>
+            <p>Toutefois, elle ne saurait garantir l'exactitude, l'exhaustivité ou l'actualité de l'ensemble des informations diffusées.</p>
+            <p>L'association se réserve le droit de modifier ou de supprimer tout ou partie des contenus du site à tout moment.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">07</span>
+          <div>
+            <h3>Données personnelles – RGPD</h3>
+            <p>Dans le cadre de l'utilisation du site, certaines données personnelles peuvent être collectées, notamment lors d'une prise de contact, d'une demande de réservation ou d'une inscription à une activité.</p>
+            <p>Les données collectées sont utilisées uniquement dans le cadre des échanges avec les utilisateurs, de la gestion des demandes et du fonctionnement des activités de l'association.</p>
+            <p>Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, chaque utilisateur dispose notamment :</p>
+            <ul class="legal-list">
+              <li>D'un droit d'accès à ses données.</li>
+              <li>D'un droit de rectification.</li>
+              <li>D'un droit à l'effacement.</li>
+              <li>D'un droit à la limitation du traitement.</li>
+              <li>D'un droit d'opposition, lorsque celui-ci est applicable.</li>
+            </ul>
+            <p>Pour exercer ces droits ou obtenir des informations concernant le traitement de vos données personnelles, vous pouvez contacter l'association à l'adresse suivante : <a href="mailto:untiltherock@gmail.com">untiltherock@gmail.com</a></p>
+            <p>Vous disposez également du droit d'introduire une réclamation auprès de la <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">Commission nationale de l'informatique et des libertés (CNIL)</a>.</p>
+            <p>Les durées de conservation des données et les informations détaillées relatives aux traitements sont précisées dans la politique de confidentialité du site.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">08</span>
+          <div>
+            <h3>Cookies</h3>
+            <p>Le site peut utiliser des cookies ou autres traceurs nécessaires à son fonctionnement ou destinés à mesurer son audience.</p>
+            <p>Lorsque leur utilisation nécessite le consentement de l'utilisateur, celui-ci est sollicité avant leur dépôt.</p>
+            <p>L'utilisateur peut modifier ses choix à tout moment depuis le dispositif de gestion des cookies disponible sur le site.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">09</span>
+          <div>
+            <h3>Liens hypertextes</h3>
+            <p>Le site peut contenir des liens vers des sites internet externes.</p>
+            <p>L'association UNTIL THE ROCK ne peut être tenue responsable du contenu, du fonctionnement ou des pratiques de confidentialité de ces sites tiers.</p>
+          </div>
+        </section>
+
+        <section class="legal-section legal-section-last">
+          <span class="legal-number">10</span>
+          <div>
+            <h3>Droit applicable</h3>
+            <p>Les présentes mentions légales sont soumises au droit français.</p>
+            <p>En cas de litige, les juridictions françaises compétentes seront seules habilitées à en connaître, conformément aux règles de droit commun.</p>
+          </div>
+        </section>
+      </article>
     </section>`;
 }
 
 function politiqueConfidentialitePage() {
   return `
-    <section class="section" style="padding-top: 120px;">
-      <h2 class="section-title">Politique de Confidentialité</h2>
-      <div class="form-container" style="max-width: 800px;">
-        <h3 style="color: var(--primary); margin-bottom: 1rem;">Collecte des données</h3>
-        <p style="color: var(--gray); line-height: 1.8;">Les données personnelles collectées via les formulaires de ce site sont utilisées uniquement pour traiter vos demandes de réservation et vous contacter. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données personnelles.</p>
-        <h3 style="color: var(--primary); margin: 2rem 0 1rem;">Utilisation des données</h3>
-        <p style="color: var(--gray); line-height: 1.8;">Vos données ne sont jamais vendues ou partagées avec des tiers. Elles sont stockées de manière sécurisée et conservées uniquement le temps nécessaire au traitement de votre demande.</p>
-        <h3 style="color: var(--primary); margin: 2rem 0 1rem;">Contact</h3>
-        <p style="color: var(--gray); line-height: 1.8;">Pour toute question concernant vos données personnelles: contact@untiltherock.com</p>
+    <section class="section legal-page privacy-page">
+      <div class="legal-header">
+        <span class="eyebrow">VIE PRIVÉE &amp; DONNÉES</span>
+        <h2 class="section-title">Politique de confidentialité</h2>
+        <p class="legal-updated">Dernière mise à jour : 25 novembre 2026</p>
       </div>
+
+      <article class="legal-card">
+        <section class="legal-section">
+          <span class="legal-number">01</span>
+          <div>
+            <h3>Responsable du traitement</h3>
+            <p>Le responsable du traitement des données collectées sur ce site est l'association <strong>UNTIL THE ROCK</strong>, dont le siège social est situé 48 rue de l'église, 62380 Esquerdes.</p>
+            <p>Pour toute question relative à vos données personnelles : <a href="mailto:untiltherock@gmail.com">untiltherock@gmail.com</a>.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">02</span>
+          <div>
+            <h3>Données collectées</h3>
+            <p>Selon le service utilisé, le site peut collecter les informations suivantes :</p>
+            <ul class="legal-list">
+              <li><strong>Contact :</strong> nom, adresse e-mail, objet et contenu du message.</li>
+              <li><strong>Réservation de matériel, de studio ou de rendez-vous :</strong> nom, adresse e-mail, téléphone, dates, créneau, service demandé et message éventuel.</li>
+              <li><strong>Session d'enregistrement :</strong> les informations de réservation ainsi que la maquette audio ou vidéo transmise volontairement.</li>
+              <li><strong>Paiement studio :</strong> les informations nécessaires à la création de la réservation et au suivi du paiement. Les données bancaires sont saisies et traitées par Stripe et ne sont pas stockées par UNTIL THE ROCK.</li>
+              <li><strong>Administration du site :</strong> identifiant de connexion et jeton technique conservé dans le stockage local du navigateur de l'administrateur.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">03</span>
+          <div>
+            <h3>Finalités et bases légales</h3>
+            <p>Les données sont utilisées pour :</p>
+            <ul class="legal-list">
+              <li>répondre aux demandes envoyées par formulaire, sur la base de mesures précontractuelles ou de l'intérêt légitime à répondre aux sollicitations ;</li>
+              <li>enregistrer, organiser et suivre les réservations, sur la base de l'exécution du contrat ou de mesures précontractuelles ;</li>
+              <li>traiter les paiements, remboursements et contrôles associés, sur la base de l'exécution du contrat et des obligations légales applicables ;</li>
+              <li>sécuriser l'accès à l'espace d'administration, sur la base de l'intérêt légitime à protéger le site et ses données ;</li>
+              <li>respecter les obligations légales, comptables et fiscales qui s'appliquent à l'association.</li>
+            </ul>
+            <p>Aucune donnée n'est vendue ni utilisée à des fins de prospection commerciale non sollicitée.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">04</span>
+          <div>
+            <h3>Destinataires et prestataires</h3>
+            <p>Les données sont accessibles uniquement aux personnes habilitées au sein d'UNTIL THE ROCK et aux prestataires nécessaires au fonctionnement du service :</p>
+            <ul class="legal-list">
+              <li><strong>OVHcloud :</strong> hébergement du site et de la base de données.</li>
+              <li><strong>Stripe :</strong> paiement en ligne, vérification des paiements et remboursements.</li>
+              <li><strong>Brevo :</strong> envoi des e-mails de confirmation ou d'annulation d'une réservation studio, avec le nom et l'adresse e-mail du destinataire.</li>
+              <li><strong>Google Fonts :</strong> chargement de la police d'interface depuis le navigateur lorsque cette ressource externe est utilisée.</li>
+            </ul>
+            <p>Ces prestataires traitent les données dans le cadre de leurs services et selon leurs propres politiques de confidentialité.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">05</span>
+          <div>
+            <h3>Durées de conservation</h3>
+            <ul class="legal-list">
+              <li>Les demandes de contact sont conservées pendant le temps nécessaire à leur traitement et, au maximum, trois ans à compter du dernier contact, sauf obligation ou litige imposant une durée plus longue.</li>
+              <li>Les données liées aux réservations sont conservées pendant la relation contractuelle, puis pendant les durées nécessaires au respect des obligations légales, comptables et à la gestion des éventuels litiges.</li>
+              <li>Les maquettes transmises pour une session sont conservées pendant le traitement de la demande et la durée nécessaire à la prestation, puis supprimées lorsqu'elles ne sont plus utiles, sauf accord ou obligation contraire.</li>
+              <li>Les jetons techniques d'administration sont conservés dans le navigateur jusqu'à leur expiration ou leur suppression par l'administrateur.</li>
+            </ul>
+            <p>Les durées peuvent être prolongées lorsqu'une obligation légale ou un litige le justifie.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">06</span>
+          <div>
+            <h3>Vos droits</h3>
+            <p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement, leur portabilité lorsque ce droit est applicable, ainsi que vous opposer à certains traitements.</p>
+            <p>Pour exercer vos droits, écrivez à <a href="mailto:untiltherock@gmail.com">untiltherock@gmail.com</a> en précisant votre demande et, si nécessaire, les informations permettant de retrouver le traitement concerné. Une vérification d'identité pourra être demandée afin de protéger vos données.</p>
+            <p>Vous pouvez également introduire une réclamation auprès de la <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">07</span>
+          <div>
+            <h3>Cookies et stockage local</h3>
+            <p>Le site n'utilise actuellement aucun cookie publicitaire ni outil de mesure d'audience identifié. Le stockage local du navigateur peut être utilisé pour conserver le jeton de connexion de l'espace d'administration ; il est nécessaire à cette fonctionnalité et n'est pas utilisé pour suivre les visiteurs.</p>
+            <p>Le paiement est ensuite effectué sur l'environnement Stripe, qui peut utiliser ses propres traceurs selon ses conditions et sa politique de confidentialité.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">08</span>
+          <div>
+            <h3>Sécurité</h3>
+            <p>UNTIL THE ROCK met en œuvre des mesures raisonnables pour protéger les données contre la perte, l'accès non autorisé, la divulgation ou la modification. L'accès aux réservations et aux fichiers transmis est limité aux comptes administrateurs habilités.</p>
+            <p>Aucun système de transmission ou de stockage ne pouvant être garanti comme totalement sécurisé, toute violation de données est traitée conformément aux obligations applicables.</p>
+          </div>
+        </section>
+
+        <section class="legal-section legal-section-last">
+          <span class="legal-number">09</span>
+          <div>
+            <h3>Mise à jour de la politique</h3>
+            <p>Cette politique peut être mise à jour pour tenir compte des évolutions du site, des services utilisés ou de la réglementation. La date de dernière mise à jour est indiquée en haut de la page.</p>
+          </div>
+        </section>
+      </article>
     </section>`;
 }
 
 function cgvPage() {
   return `
-    <section class="section" style="padding-top: 120px;">
-      <h2 class="section-title">Conditions Générales de Vente</h2>
-      <div class="form-container" style="max-width: 800px;">
-        <h3 style="color: var(--primary); margin-bottom: 1rem;">Article 1 - Objet</h3>
-        <p style="color: var(--gray); line-height: 1.8;">Les présentes CGV régissent les relations entre UntilTheRock Studio et ses clients pour les services de location de matériel, réservation de studio et enregistrement.</p>
-        <h3 style="color: var(--primary); margin: 2rem 0 1rem;">Article 2 - Réservations</h3>
-        <p style="color: var(--gray); line-height: 1.8;">Toute réservation est confirmée après validation par UntilTheRock Studio. Un acompte peut être demandé pour confirmer la réservation.</p>
-        <h3 style="color: var(--primary); margin: 2rem 0 1rem;">Article 3 - Tarifs</h3>
-        <p style="color: var(--gray); line-height: 1.8;">Les tarifs sont indiqués en euros TTC. Ils sont susceptibles de modification à tout moment mais sont garantis pour toute réservation confirmée.</p>
+    <section class="section legal-page cgv-page">
+      <div class="legal-header">
+        <span class="eyebrow">RÉSERVATIONS &amp; PRESTATIONS</span>
+        <h2 class="section-title">Conditions générales de vente</h2>
+        <p class="legal-updated">Dernière mise à jour : 25 novembre 2026</p>
       </div>
+
+      <article class="legal-card">
+        <section class="legal-section">
+          <span class="legal-number">01</span>
+          <div>
+            <h3>Objet et champ d'application</h3>
+            <p>Les présentes conditions générales de vente et de réservation (ci-après les « CGV ») régissent les prestations proposées par l'association <strong>UNTIL THE ROCK</strong>, dont le siège social est situé 48 rue de l'église, 62380 Esquerdes.</p>
+            <p>Elles s'appliquent aux particuliers, artistes, groupes, associations et professionnels qui réservent un espace, du matériel, une session d'enregistrement, un rendez-vous ou une prestation présentée sur le site.</p>
+            <p>Toute demande de réservation implique l'acceptation des présentes CGV. Des conditions particulières, un devis ou un échange écrit peuvent compléter ces CGV ; en cas de contradiction, les conditions particulières prévalent.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">02</span>
+          <div>
+            <h3>Prestations proposées</h3>
+            <p>UNTIL THE ROCK propose notamment :</p>
+            <ul class="legal-list">
+              <li>la réservation de studios et d'espaces de création musicale ;</li>
+              <li>la location de matériel ;</li>
+              <li>les sessions d'enregistrement et l'accompagnement technique ;</li>
+              <li>des rendez-vous, ateliers et prestations liés aux activités culturelles et musicales de l'association.</li>
+            </ul>
+            <p>Les caractéristiques, disponibilités, horaires et tarifs applicables sont présentés sur le site ou communiqués dans un devis ou un échange préalable.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">03</span>
+          <div>
+            <h3>Demande et confirmation d'une réservation</h3>
+            <p>Le client fournit des informations exactes et complètes, notamment son identité, ses coordonnées, les dates et horaires souhaités ainsi que le service demandé.</p>
+            <p>Une demande envoyée depuis le site ne vaut pas nécessairement confirmation définitive. La réservation n'est ferme qu'après confirmation par UNTIL THE ROCK ou, lorsqu'un paiement est prévu, après validation du paiement et confirmation selon le processus indiqué.</p>
+            <p>Pour une réservation de studio payée en ligne, le créneau peut être temporairement bloqué pendant la session de paiement. Un paiement non finalisé ou une session expirée ne crée pas de réservation définitive.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">04</span>
+          <div>
+            <h3>Prix et paiement</h3>
+            <p>Les prix sont indiqués en euros. Le prix applicable est celui affiché au moment de la validation de la réservation ou celui indiqué dans le devis accepté.</p>
+            <p>Le tarif actuellement affiché pour la réservation d'un studio est calculé selon la durée sélectionnée. Les autres prestations peuvent faire l'objet d'un devis ou d'une confirmation personnalisée.</p>
+            <p>Les paiements en ligne sont traités par Stripe. UNTIL THE ROCK ne reçoit pas et ne stocke pas les données complètes de carte bancaire. Le client doit suivre les instructions affichées par Stripe et vérifier les informations avant de valider le paiement.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">05</span>
+          <div>
+            <h3>Obligations du client</h3>
+            <p>Le client s'engage à :</p>
+            <ul class="legal-list">
+              <li>respecter les horaires, consignes de sécurité et règles d'utilisation communiqués par UNTIL THE ROCK ;</li>
+              <li>utiliser les locaux et le matériel avec soin et conformément à leur destination ;</li>
+              <li>signaler immédiatement toute dégradation, anomalie ou difficulté ;</li>
+              <li>ne pas céder, sous-louer ou prêter une réservation ou du matériel sans accord préalable ;</li>
+              <li>respecter les lois et règlements applicables, notamment en matière de sécurité, de nuisances et de droits d'auteur.</li>
+            </ul>
+            <p>Le client est responsable des personnes qu'il invite et des dommages causés par lui-même ou par les personnes placées sous sa responsabilité.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">06</span>
+          <div>
+            <h3>Annulation, report et remboursement</h3>
+            <p>Toute demande d'annulation ou de report doit être adressée à UNTIL THE ROCK par écrit à <a href="mailto:untiltherock@gmail.com">untiltherock@gmail.com</a>, en indiquant le numéro ou les informations de la réservation.</p>
+            <p>Les conditions applicables à une annulation, à un report ou à un remboursement dépendent de la prestation, de la date concernée et des conditions particulières communiquées lors de la réservation. Elles sont confirmées par écrit lorsque nécessaire.</p>
+            <p>Lorsqu'une réservation studio est annulée par UNTIL THE ROCK après paiement, le remboursement correspondant est déclenché via Stripe lorsque les conditions de remboursement sont réunies. Le délai d'apparition du remboursement dépend ensuite de l'établissement bancaire du client.</p>
+            <p>Lorsqu'un service est prévu pour une date ou une période déterminée, le droit de rétractation peut être exclu par la réglementation applicable, notamment pour certaines prestations de loisirs datées. Lorsque ce droit s'applique, ses modalités sont communiquées au client avant la conclusion du contrat.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">07</span>
+          <div>
+            <h3>Exécution de la prestation</h3>
+            <p>Les prestations sont réalisées aux dates, horaires et lieux convenus. Les horaires doivent être respectés afin de préserver les réservations suivantes ; tout retard du client peut réduire la durée effective de la prestation sans entraîner automatiquement de réduction de prix.</p>
+            <p>UNTIL THE ROCK peut proposer un changement de salle, d'horaire ou de matériel lorsque cela est nécessaire pour des raisons de sécurité, de maintenance, de disponibilité ou de force majeure. L'association informe alors le client dans les meilleurs délais et recherche une solution adaptée.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">08</span>
+          <div>
+            <h3>Responsabilité et force majeure</h3>
+            <p>UNTIL THE ROCK est responsable de la bonne exécution de ses obligations dans les conditions prévues par la loi. Sa responsabilité ne saurait être engagée en cas de dommage résultant d'une utilisation non conforme, d'un manquement du client, d'un fait imprévisible et insurmontable d'un tiers ou d'un cas de force majeure.</p>
+            <p>Le client reste responsable de ses effets personnels, fichiers, instruments et équipements apportés sur le site, sauf faute prouvée de l'association.</p>
+          </div>
+        </section>
+
+        <section class="legal-section">
+          <span class="legal-number">09</span>
+          <div>
+            <h3>Réclamations et règlement des litiges</h3>
+            <p>Toute réclamation doit être adressée en priorité à UNTIL THE ROCK à l'adresse <a href="mailto:untiltherock@gmail.com">untiltherock@gmail.com</a> ou par courrier au siège social, en décrivant précisément la difficulté rencontrée.</p>
+            <p>Pour un client consommateur, les dispositions légales relatives à la médiation de la consommation s'appliquent lorsque les conditions sont réunies. Les coordonnées du médiateur compétent seront communiquées conformément à la réglementation applicable.</p>
+            <p>À défaut de résolution amiable, les juridictions compétentes sont déterminées conformément aux règles légales applicables. Les présentes CGV sont soumises au droit français.</p>
+          </div>
+        </section>
+
+        <section class="legal-section legal-section-last">
+          <span class="legal-number">10</span>
+          <div>
+            <h3>Données personnelles</h3>
+            <p>Les données collectées lors d'une demande ou d'une réservation sont traitées conformément à la <a href="/politique-confidentialite" onclick="navigateTo('/politique-confidentialite'); return false;">politique de confidentialité</a> du site.</p>
+          </div>
+        </section>
+      </article>
     </section>`;
 }
 

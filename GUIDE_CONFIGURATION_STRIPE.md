@@ -85,7 +85,7 @@ Le webhook rend le paiement fiable même si le client ferme sa page de retour ap
 Installez puis authentifiez la [Stripe CLI](https://docs.stripe.com/stripe-cli), puis lancez :
 
 ```bash
-stripe listen --forward-to localhost:3000/api/payments/webhook
+stripe listen --forward-to localhost:3000/webhook
 ```
 
 La CLI affiche une valeur `whsec_...`. Copiez-la dans `STRIPE_WEBHOOK_SECRET`, redémarrez le serveur, puis relancez `stripe listen` si nécessaire.
@@ -94,7 +94,7 @@ La CLI affiche une valeur `whsec_...`. Copiez-la dans `STRIPE_WEBHOOK_SECRET`, r
 
 1. Déployez le site avec HTTPS fonctionnel.
 2. Dans Stripe : **Developers → Webhooks → Add endpoint**.
-3. Saisissez `https://votre-domaine.fr/api/payments/webhook`.
+3. Saisissez `https://votre-domaine.fr/webhook`.
 4. Sélectionnez au minimum ces événements :
    - `checkout.session.completed`
    - `checkout.session.async_payment_succeeded`
@@ -113,7 +113,7 @@ Stripe exige que le endpoint renvoie HTTP 200. Consultez la page Webhooks du Das
 | Paiement validé | `pending` / `paid` | Le client voit le message indiquant que le studio va valider la demande. |
 | Admin confirme | `confirmed` | Le client reçoit un e-mail de confirmation. |
 | Admin annule | `cancelled` / `refunded` | Stripe rembourse le paiement et le client reçoit l’e-mail d’annulation. |
-| Checkout expire | `cancelled` / `unpaid` | Le créneau est libéré par le webhook. |
+| Checkout expire | `cancelled` / `unpaid` | Le créneau est libéré par le webhook `/webhook`. |
 
 Les sessions Checkout expirent au bout de 30 minutes. Une réservation payée ne peut pas être supprimée directement dans le dashboard : elle doit être annulée afin de déclencher le remboursement.
 
@@ -167,7 +167,7 @@ node --check notifications.js
 - **Paiement abandonné :** quittez Checkout. La réservation reste temporairement bloquée, puis est libérée à l’expiration de la session ; pour accélérer le contrôle, expirez la session depuis le Dashboard Stripe et vérifiez l’événement `checkout.session.expired`.
 - **Paiement non contournable :** envoyez un `POST /api/bookings/studio` manuellement ; l’API doit répondre HTTP 410.
 - **Suppression protégée :** tentez de supprimer une réservation `paid` depuis le dashboard ; l’action doit être refusée jusqu’à son annulation/remboursement.
-- **Signature webhook :** envoyez un faux `POST /api/payments/webhook` sans signature Stripe ; le serveur doit répondre HTTP 400 et ne modifier aucune réservation.
+- **Signature webhook :** envoyez un faux `POST /webhook` sans signature Stripe ; le serveur doit répondre HTTP 400 et ne modifier aucune réservation.
 - **Retour client absent :** réalisez un paiement puis fermez la fenêtre avant le retour sur le site. Le webhook Stripe doit malgré tout faire passer la réservation à `pending` / `paid`.
 
 ## 6. Passage en production
@@ -185,5 +185,5 @@ node --check notifications.js
 | « Le paiement en ligne n’est pas encore configuré » | `STRIPE_SECRET_KEY` est absente ou le serveur n’a pas redémarré. |
 | Paiement réussi mais réservation encore en attente de paiement | Vérifiez `STRIPE_WEBHOOK_SECRET`, l’URL du webhook et les livraisons dans Stripe. |
 | Aucun e-mail après confirmation/annulation | Vérifiez les variables `BREVO_*`, l’adresse expéditrice validée, les logs PM2 et le dossier spam. |
-| Stripe ne peut pas joindre le webhook local | Lancez `stripe listen --forward-to localhost:3000/api/payments/webhook`. |
+| Stripe ne peut pas joindre le webhook local | Lancez `stripe listen --forward-to localhost:3000/webhook`. |
 | Redirection vers le mauvais domaine | Corrigez `APP_URL`, puis redémarrez le backend. |
