@@ -6,6 +6,18 @@ const { logger } = require('../logger');
 
 const router = express.Router();
 
+function getImageUrls(item) {
+  if (item?.image_urls) {
+    try {
+      const urls = JSON.parse(item.image_urls);
+      if (Array.isArray(urls)) return urls.filter(Boolean);
+    } catch (error) {
+      logger.warn('Galerie portfolio invalide', { portfolioId: item.id });
+    }
+  }
+  return item?.image_url ? [item.image_url] : [];
+}
+
 // Récupérer tous les portfolios (public)
 router.get('/', (req, res) => {
   const { service_type } = req.query;
@@ -24,7 +36,7 @@ router.get('/', (req, res) => {
     if (err) {
       return res.status(500).json({ error: 'Erreur serveur' });
     }
-    res.json(rows);
+    res.json(rows.map(row => ({ ...row, image_urls: getImageUrls(row) })));
   });
 });
 
@@ -38,13 +50,12 @@ router.post('/', authMiddleware, uploadFields, (req, res) => {
 
   // Construire les URLs des fichiers uploadés
   let image_url = null;
+  let image_urls = [];
   let audio_url = null;
   let video_url = null;
 
-  if (req.files['image']) {
-    const file = req.files['image'][0];
-    image_url = `/assets/uploads/images/${file.filename}`;
-  }
+  if (req.files?.image) image_urls = req.files.image.map(file => `/assets/uploads/images/${file.filename}`);
+  image_url = image_urls[0] || null;
 
   if (req.files['audio']) {
     const file = req.files['audio'][0];
@@ -57,9 +68,9 @@ router.post('/', authMiddleware, uploadFields, (req, res) => {
   }
 
   db.run(
-    `INSERT INTO portfolio (service_type, title, description, image_url, audio_url, video_url)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-    [service_type, title, description, image_url, audio_url, video_url],
+    `INSERT INTO portfolio (service_type, title, description, image_url, image_urls, audio_url, video_url)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [service_type, title, description, image_url, JSON.stringify(image_urls), audio_url, video_url],
     function(err) {
       if (err) {
         logger.error('Erreur insertion portfolio:', err);
@@ -75,6 +86,7 @@ router.post('/', authMiddleware, uploadFields, (req, res) => {
         message: 'Élément ajouté', 
         id: this.lastID,
         image_url,
+        image_urls,
         audio_url,
         video_url
       });
@@ -88,23 +100,23 @@ router.put('/:id', authMiddleware, uploadFields, (req, res) => {
   const { title, description } = req.body;
 
   // D'abord, récupérer l'élément existant
-  db.get('SELECT * FROM portfolio WHERE id = ?', [id], (err, existing) => {
+  db.get('SELECT * FROM portfolio WHERE id = ?', [id], async (err, existing) => {
     if (err || !existing) {
       return res.status(404).json({ error: 'Élément non trouvé' });
     }
 
     // Utiliser les nouvelles valeurs ou garder les anciennes
     let image_url = existing.image_url;
+    let image_urls = getImageUrls(existing);
     let audio_url = existing.audio_url;
     let video_url = existing.video_url;
 
     // Si de nouveaux fichiers sont uploadés, mettre à jour
-    if (req.files['image']) {
-      // Supprimer l'ancien fichier
-      if (existing.image_url) {
-        deleteFile(existing.image_url).catch(console.error);
-      }
-      image_url = `/assets/uploads/images/${req.files['image'][0].filename}`;
+    if (req.files?.image) {
+      // Remplacer la galerie existante lorsqu'une nouvelle sélection est envoyée.
+      await Promise.all(image_urls.map(fileUrl => deleteFile(fileUrl).catch(console.error)));
+      image_urls = req.files.image.map(file => `/assets/uploads/images/${file.filename}`);
+      image_url = image_urls[0] || null;
     }
 
     if (req.files['audio']) {
@@ -123,9 +135,9 @@ router.put('/:id', authMiddleware, uploadFields, (req, res) => {
 
     db.run(
       `UPDATE portfolio 
-       SET title = ?, description = ?, image_url = ?, audio_url = ?, video_url = ?
+       SET title = ?, description = ?, image_url = ?, image_urls = ?, audio_url = ?, video_url = ?
        WHERE id = ?`,
-      [title, description, image_url, audio_url, video_url, id],
+      [title, description, image_url, JSON.stringify(image_urls), audio_url, video_url, id],
       function(err) {
         if (err) {
           return res.status(500).json({ error: 'Erreur lors de la modification' });
@@ -136,6 +148,7 @@ router.put('/:id', authMiddleware, uploadFields, (req, res) => {
         res.json({ 
           message: 'Élément modifié',
           image_url,
+          image_urls,
           audio_url,
           video_url
         });
@@ -161,9 +174,7 @@ router.delete('/:id', authMiddleware, (req, res) => {
     // Supprimer les fichiers physiques
     const deletePromises = [];
     
-    if (item.image_url) {
-      deletePromises.push(deleteFile(item.image_url));
-    }
+    getImageUrls(item).forEach(fileUrl => deletePromises.push(deleteFile(fileUrl)));
     if (item.audio_url) {
       deletePromises.push(deleteFile(item.audio_url));
     }
@@ -208,11 +219,11 @@ router.delete('/:id/file/:type', authMiddleware, (req, res) => {
       return res.status(404).json({ error: 'Élément non trouvé' });
     }
 
-    const fileUrl = item[column];
-    
-    if (fileUrl) {
+    const fileUrls = type === 'image' ? getImageUrls(item) : (item[column] ? [item[column]] : []);
+
+    if (fileUrls.length) {
       try {
-        await deleteFile(fileUrl);
+        await Promise.all(fileUrls.map(fileUrl => deleteFile(fileUrl)));
       } catch (error) {
         console.error('Erreur suppression fichier:', error);
       }
@@ -220,7 +231,7 @@ router.delete('/:id/file/:type', authMiddleware, (req, res) => {
 
     // Mettre à NULL dans la BDD
     db.run(
-      `UPDATE portfolio SET ${column} = NULL WHERE id = ?`,
+      `UPDATE portfolio SET ${column} = NULL${type === 'image' ? ', image_urls = NULL' : ''} WHERE id = ?`,
       [id],
       function(err) {
         if (err) {

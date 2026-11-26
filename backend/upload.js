@@ -101,7 +101,7 @@ const recordingDemoUpload = multer({
 
 // Middleware pour upload multiple
 const uploadFields = upload.fields([
-  { name: 'image', maxCount: 1 },
+  { name: 'image', maxCount: 10 },
   { name: 'audio', maxCount: 1 },
   { name: 'video', maxCount: 1 }
 ]);

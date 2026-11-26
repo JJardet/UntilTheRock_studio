@@ -151,6 +151,16 @@ const migrations = [
       };
       next();
     })
+  },
+  {
+    version: 9,
+    description: 'Ajout de la galerie photos au portfolio',
+    up: () => new Promise((resolve, reject) => {
+      db.run('ALTER TABLE portfolio ADD COLUMN image_urls TEXT', error => {
+        if (error && !error.message.includes('duplicate column')) return reject(error);
+        resolve();
+      });
+    })
   }
 ];
 

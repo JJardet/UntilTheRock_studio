@@ -1216,11 +1216,11 @@ function adminPortfolioPage() {
           <div class="form-group">
             <label>📷 Image</label>
             <div class="file-upload-container">
-              <input type="file" name="image" id="image-upload" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp" onchange="previewFile(this, 'image-preview')">
+              <input type="file" name="image" id="image-upload" accept="image/jpeg,image/jpg,image/png,image/gif,image/webp" multiple onchange="previewImages(this, 'image-preview')">
               <label for="image-upload" class="file-upload-label">📁 Choisir une image</label>
               <div id="image-preview" class="file-preview"></div>
             </div>
-            <small style="color: var(--gray); display: block; margin-top: 0.5rem;">Formats acceptés: JPG, PNG, GIF, WEBP — Max 100MB</small>
+            <small style="color: var(--gray); display: block; margin-top: 0.5rem;">Formats acceptés: JPG, PNG, GIF, WEBP — jusqu'à 10 images, 100MB maximum par fichier</small>
           </div>
           <div class="form-group">
             <label>🎵 Audio</label>
@@ -1267,6 +1267,17 @@ function previewFile(input, previewId) {
   } else {
     preview.innerHTML = `<div style="margin-top:1rem;padding:1rem;background:var(--dark);border-radius:10px;"><p style="color:var(--success);">✅ ${file.name}</p><p style="color:var(--gray);font-size:0.9rem;">${size} MB</p></div>`;
   }
+}
+
+function previewImages(input, previewId) {
+  const preview = document.getElementById(previewId);
+  const files = [...input.files];
+  if (!files.length) { preview.innerHTML = ''; return; }
+  preview.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem;margin-top:1rem;">${files.map((file, index) => {
+    const objectUrl = URL.createObjectURL(file);
+    const size = (file.size / (1024 * 1024)).toFixed(2);
+    return `<div style="background:var(--dark);border-radius:8px;overflow:hidden;"><img src="${objectUrl}" alt="Aperçu ${index + 1}" style="width:100%;height:90px;object-fit:cover;display:block;"><p style="color:var(--gray);font-size:.72rem;padding:.45rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${file.name}">${file.name}<br>${size} MB</p></div>`;
+  }).join('')}</div><p style="color:var(--success);font-size:.85rem;margin-top:.6rem;">✅ ${files.length} image${files.length > 1 ? 's' : ''} sélectionnée${files.length > 1 ? 's' : ''}</p>`;
 }
 
 async function handleAddPortfolioWithFiles(e) {
@@ -1320,12 +1331,14 @@ function renderAdminPortfolio(items) {
   const list = document.getElementById('admin-portfolio-list');
   if (items.length === 0) { list.innerHTML = '<p style="text-align:center;color:var(--gray);">Aucun élément dans le portfolio</p>'; return; }
 
-  list.innerHTML = `<div style="display:grid;gap:2rem;">${items.map(item => `
+  list.innerHTML = `<div style="display:grid;gap:2rem;">${items.map(item => {
+    const images = getPortfolioImages(item);
+    return `
     <div class="service-card">
       <div style="display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:start;">
         <div>
-          ${item.image_url
-            ? `<div style="position:relative;"><img src="${item.image_url}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;cursor:pointer;" onclick="window.open('${item.image_url}','_blank')"><button onclick="deletePortfolioFile(${item.id},'image')" style="position:absolute;top:5px;right:5px;background:rgba(255,51,102,0.9);border:none;color:white;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1.2rem;">×</button></div>`
+          ${images.length
+            ? `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.45rem;">${images.map((imageUrl, index) => `<img src="${imageUrl}" alt="${item.title} - image ${index + 1}" style="width:100%;height:95px;object-fit:cover;border-radius:8px;cursor:pointer;" onclick="window.open('${imageUrl}','_blank')">`).join('')}</div><button onclick="deletePortfolioFile(${item.id},'image')" style="margin-top:.6rem;background:rgba(255,51,102,0.9);border:none;color:white;border-radius:6px;padding:.45rem .7rem;cursor:pointer;">× Supprimer les images</button>`
             : `<div style="width:100%;height:150px;background:var(--dark);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gray);">Pas d'image</div>`}
           <div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.5rem;">
             ${item.audio_url ? `<div style="display:flex;align-items:center;justify-content:space-between;padding:0.5rem;background:var(--dark);border-radius:5px;"><span style="color:var(--success);font-size:0.9rem;">🎵 Audio</span><button onclick="deletePortfolioFile(${item.id},'audio')" style="background:transparent;border:none;color:var(--primary);cursor:pointer;font-size:1.2rem;">×</button></div>` : ''}
@@ -1342,7 +1355,8 @@ function renderAdminPortfolio(items) {
           </div>
         </div>
       </div>
-    </div>`).join('')}</div>`;
+    </div>`;
+  }).join('')}</div>`;
 }
 
 async function deletePortfolioFile(id, type) {
@@ -1368,6 +1382,17 @@ async function deletePortfolioItem(id, title) {
 // ============================================================
 // PORTFOLIO PUBLIC
 // ============================================================
+function getPortfolioImages(item) {
+  if (Array.isArray(item?.image_urls)) return item.image_urls.filter(Boolean);
+  if (item?.image_urls) {
+    try {
+      const images = JSON.parse(item.image_urls);
+      if (Array.isArray(images)) return images.filter(Boolean);
+    } catch {}
+  }
+  return item?.image_url ? [item.image_url] : [];
+}
+
 function renderInlinePortfolio(title) {
   return `
     <section class="inline-portfolio" aria-label="${title}">
@@ -1421,20 +1446,24 @@ function renderPublicPortfolio(items) {
     grid.innerHTML = `<div style="text-align:center;padding:4rem 2rem;"><p style="color:var(--gray);font-size:1.2rem;">Aucune réalisation pour le moment</p></div>`;
     return;
   }
-  grid.innerHTML = items.map(item => `
+  grid.innerHTML = items.map(item => {
+    const images = getPortfolioImages(item);
+    const coverImage = images[0];
+    return `
     <div class="service-card portfolio-item" style="cursor:pointer;overflow:hidden;">
-      ${item.image_url
-        ? `<div style="position:relative;overflow:hidden;border-radius:10px;margin-bottom:1rem;height:250px;cursor:zoom-in;" onclick="openPortfolioModal(${item.id})"><img src="${item.image_url}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;transition:transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><div style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.7);padding:0.5rem 1rem;border-radius:20px;font-size:0.85rem;">${getServiceLabel(item.service_type)}</div></div>`
+      ${coverImage
+        ? `<div style="position:relative;overflow:hidden;border-radius:10px;margin-bottom:1rem;height:250px;cursor:zoom-in;" onclick="openPortfolioModal(${item.id})"><img src="${coverImage}" alt="${item.title}" style="width:100%;height:100%;object-fit:cover;transition:transform 0.3s ease;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><div style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.7);padding:0.5rem 1rem;border-radius:20px;font-size:0.85rem;">${getServiceLabel(item.service_type)}</div>${images.length > 1 ? `<span style="position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.75);padding:.35rem .65rem;border-radius:15px;font-size:.75rem;">📷 ${images.length} photos</span>` : ''}</div>`
         : `<div style="width:100%;height:250px;background:linear-gradient(135deg,var(--dark-secondary),var(--dark));border-radius:10px;margin-bottom:1rem;"></div>`}
       <h3 style="color:var(--primary);margin-bottom:0.5rem;font-size:1.3rem;">${item.title}</h3>
       <p style="color:var(--gray);margin-bottom:1rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${item.description || 'Découvrez ce projet...'}</p>
       <div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
-        ${item.image_url ? '<span style="display:inline-block;padding:0.25rem 0.75rem;background:var(--secondary);border-radius:15px;font-size:0.75rem;">Image</span>' : ''}
+        ${images.length ? `<span style="display:inline-block;padding:0.25rem 0.75rem;background:var(--secondary);border-radius:15px;font-size:0.75rem;">${images.length > 1 ? `${images.length} images` : 'Image'}</span>` : ''}
         ${item.audio_url ? '<span style="display:inline-block;padding:0.25rem 0.75rem;background:var(--secondary);border-radius:15px;font-size:0.75rem;">Audio</span>' : ''}
         ${item.video_url ? '<span style="display:inline-block;padding:0.25rem 0.75rem;background:var(--secondary);border-radius:15px;font-size:0.75rem;">Vidéo</span>' : ''}
       </div>
       <button class="btn btn-primary" style="width:100%;margin-top:auto;" onclick="openPortfolioModal(${item.id})">Voir le projet</button>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
 function getServiceLabel(t) { return { equipment:'Matériel', studio:'Studio', recording:'Enregistrement' }[t] || t; }
@@ -1462,7 +1491,7 @@ async function openPortfolioModal(itemId) {
               <h2 style="color:var(--primary);font-size:2rem;margin-bottom:0.5rem;">${item.title}</h2>
               <p style="color:var(--gray);line-height:1.8;font-size:1.1rem;">${item.description || ''}</p>
             </div>
-            ${item.image_url ? `<div style="margin-bottom:2rem;"><img src="${item.image_url}" alt="${item.title}" style="width:100%;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,0.3);"></div>` : ''}
+            ${getPortfolioImages(item).length ? `<div class="portfolio-gallery" style="margin-bottom:2rem;">${getPortfolioImages(item).map((imageUrl, index) => `<img src="${imageUrl}" alt="${item.title} - photo ${index + 1}" style="width:100%;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,0.3);${index ? 'margin-top:1rem;' : ''}">`).join('')}</div>` : ''}
             ${item.audio_url ? `<div style="margin-bottom:2rem;"><h3 style="color:var(--primary);margin-bottom:1rem;">Extrait audio</h3><audio controls style="width:100%;border-radius:10px;" preload="metadata"><source src="${item.audio_url}" type="audio/mpeg"><source src="${item.audio_url}" type="audio/wav"><source src="${item.audio_url}" type="audio/ogg"></audio></div>` : ''}
             ${item.video_url ? `<div style="margin-bottom:2rem;"><h3 style="color:var(--primary);margin-bottom:1rem;">Vidéo</h3><video controls style="width:100%;border-radius:15px;" preload="metadata"><source src="${item.video_url}" type="video/mp4"><source src="${item.video_url}" type="video/webm"></video></div>` : ''}
             <div style="display:flex;gap:1rem;margin-top:2rem;">
